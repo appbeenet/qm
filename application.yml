@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8082
 
 spring:
   datasource:
@@ -8,9 +8,9 @@ spring:
     #password: ${DB_PASS:coa}
   jpa:
     hibernate:
-      ddl-auto: update     # POC convenience. Use Flyway in prod.
+      ddl-auto: none     # POC convenience. Use Flyway in prod.
     open-in-view: false
-    properties:
-      hibernate.jdbc.time_zone: UTC
-      hibernate.format_sql: true
-      hibernate.generate_statistics: false
+
+
+management:
+  endpoints.web.exposure.include: health,info
