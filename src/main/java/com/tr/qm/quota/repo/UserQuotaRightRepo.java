@@ -6,8 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
 public interface UserQuotaRightRepo extends JpaRepository<UserQuotaRight, Long> {
-    Optional<UserQuotaRight> findByUsernameAndServiceCode(
+    Optional<UserQuotaRight> findByUsernameAndServiceInfo(
             String username,
-            UserQuotaRight.ServiceCode serviceCode
+            UserQuotaRight.serviceInfo serviceInfo
     );
 }

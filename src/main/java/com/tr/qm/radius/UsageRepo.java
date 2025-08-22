@@ -9,7 +9,6 @@ import com.tr.qm.accounting.Radacct;
 import java.time.LocalDateTime;
 
 public interface UsageRepo extends Repository<Radacct, Long> {
-
   @Query(value = """
     SELECT COALESCE(SUM(
       (COALESCE(CAST(r.acctinputoctets     AS UNSIGNED),0)
@@ -18,17 +17,18 @@ public interface UsageRepo extends Repository<Radacct, Long> {
      + COALESCE(CAST(r.acctoutputgigawords AS UNSIGNED),0) * CAST(4294967296 AS UNSIGNED))
     ),0)
     FROM radacct r
-    JOIN radacct_service_map m
+    LEFT JOIN radacct_service_map m
       ON m.acctsessionid = r.acctsessionid
      AND m.nasipaddress  = r.nasipaddress
+     AND m.username      = r.username
     WHERE r.username = :u
-      AND m.service_code = :svc
+      AND COALESCE(m.serviceinfo, r.serviceinfo) = :svc
       AND r.acctstoptime IS NOT NULL
       AND r.acctstoptime >= :fromTs
       AND r.acctstoptime <  :toTs
   """, nativeQuery = true)
   long usedBytesStopWindow(@Param("u") String username,
-                           @Param("svc") String serviceCode,
+                           @Param("svc") String serviceinfo,
                            @Param("fromTs") LocalDateTime from,
                            @Param("toTs") LocalDateTime to);
 }

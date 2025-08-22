@@ -12,6 +12,7 @@ public class DualQuotaController {
 
   @GetMapping
   public Map<String,Object> get(@RequestParam String username){
+    
     var r = svc.compute(username);
     return Map.of(
       "control", Map.of("Quota-Remaining", r.quotaRemaining()),

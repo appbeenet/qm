@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "user_quota_rights",
        uniqueConstraints = @UniqueConstraint(name="uq_user_service",
-                                             columnNames={"username","service_code"}))
+                                             columnNames={"username","serviceinfo"}))
 public class UserQuotaRight {
 
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -15,8 +15,8 @@ public class UserQuotaRight {
   private String username;
 
   @Enumerated(EnumType.STRING)
-  @Column(name="service_code", nullable=false, length=16)
-  private ServiceCode serviceCode;
+  @Column(name="serviceinfo", nullable=false, length=16)
+  private serviceInfo serviceInfo;
 
   @Column(name="byte_quota", nullable=false)
   private Long byteQuota;
@@ -28,7 +28,7 @@ public class UserQuotaRight {
   @Column(name="reset_anchor_day", nullable=false)
   private Integer resetAnchorDay = 1;
 
-  public enum ServiceCode { internet, social }
+  public enum serviceInfo { internet, social }
   public enum ResetPeriod { monthly, daily, none }
 
   // ---- getters / setters ----
@@ -37,8 +37,8 @@ public class UserQuotaRight {
   public String getUsername() { return username; }
   public void setUsername(String username) { this.username = username; }
 
-  public ServiceCode getServiceCode() { return serviceCode; }
-  public void setServiceCode(ServiceCode serviceCode) { this.serviceCode = serviceCode; }
+  public serviceInfo getServiceInfo() { return serviceInfo; }
+  public void setServiceInfo(serviceInfo serviceInfo) { this.serviceInfo = serviceInfo; }
 
   public Long getByteQuota() { return byteQuota; }
   public void setByteQuota(Long byteQuota) { this.byteQuota = byteQuota; }
