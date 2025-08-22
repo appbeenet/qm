@@ -1,3 +1,4 @@
+// src/main/java/com/tr/qm/quota/service/DualQuotaService.java
 package com.tr.qm.quota.service;
 
 import com.tr.qm.quota.domain.PsUserPackage;
@@ -11,33 +12,27 @@ public class DualQuotaService {
   private final UserPackageRepo packages;
   private final UsageRepo usage;
 
-  // Default serviceinfo values (override in application.yml if needed)
-  @Value("${quota.internet.serviceinfo:NINTERNET_SRV5}")
+  @Value("${quota.internet.serviceinfo:NSRV_INT_27GB}")
   private String defaultInternetSvc;
 
-  @Value("${quota.social.serviceinfo:NSOCIAL_SRV2}")
+  @Value("${quota.social.serviceinfo:NSRV_SOCIAL_5GB}")
   private String defaultSocialSvc;
 
   public DualQuotaService(UserPackageRepo packages, UsageRepo usage) {
     this.packages = packages; this.usage = usage;
   }
 
-  // Typed result model
   public record Pair(long used, long quota, long remaining) {}
   public record Result(Pair internet, Pair social, long quotaRemaining, String exceededWhich) {}
 
-  // ✅ overload: controller can call compute(username) with no change
   public Result compute(String username) {
     return compute(username, defaultInternetSvc, defaultSocialSvc);
   }
 
-  // main implementation (3 args)
   public Result compute(String username, String internetSvc, String socialSvc) {
     PsUserPackage inet = packages.findActive(username, internetSvc);
     PsUserPackage soc  = packages.findActive(username, socialSvc);
-    if (inet == null || soc == null) {
-      throw new IllegalStateException("Active packages missing for " + username);
-    }
+    if (inet == null || soc == null) throw new IllegalStateException("Active packages missing for " + username);
 
     long inUsed = usage.usedBytesStopWindow(username, internetSvc, inet.getStartDate(), inet.getEndDate());
     long soUsed = usage.usedBytesStopWindow(username, socialSvc,  soc.getStartDate(),  soc.getEndDate());
