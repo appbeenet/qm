@@ -40,12 +40,12 @@ public class DualQuotaService {
     long inRem = Math.max(0L, inet.getByteQuota() - inUsed);
     long soRem = Math.max(0L, soc.getByteQuota()  - soUsed);
 
-    long minRem = Math.addExact(inRem, soRem);
+    long totalRem = Math.addExact(inRem, soRem);
     String exceeded = (inRem==0 && soRem==0) ? "both"
                     : (inRem==0 ? "internet" : (soRem==0 ? "social" : ""));
 
     return new Result(new Pair(inUsed, inet.getByteQuota(), inRem),
                       new Pair(soUsed, soc.getByteQuota(), soRem),
-                      minRem, exceeded);
+                      totalRem, exceeded);
   }
 }
